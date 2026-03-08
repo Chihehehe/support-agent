@@ -36,7 +36,26 @@ runTools() [rule-based] → tools (searchDocs, getUserContext, createTicket)
 | Mock data in-memory | Simple, no DB; easy to demo and modify |
 | CLI + Web UI | Meets "CLI or API acceptable"; UI adds demo value |
 
-**Improvements**: LLM-based tool selection (OpenAI/Gemini), persistence for tickets, better intent rules.
+## Improvements
+
+- **LLM-based tool selection**: Move from simple keyword rules to an LLM deciding which tools to call (for example, using OpenAI or Gemini with structured tool calling).
+- **Ticket persistence**: Store tickets and user context in a real database or ticketing system instead of in-memory mocks.
+- **UI upgrades**: Improve the web UI with a nicer layout, conversation history, loading states, and clearer display of tickets and user context.
+
+## Graceful Failure Handling
+
+The system includes basic graceful failure handling so the agent fails in a predictable, user-friendly way.
+
+- **Unknown intent**: If the agent can’t determine what the user is asking or which tool to use, it returns a helpful message suggesting the types of questions it can handle (for example, documentation questions like password reset or billing, or creating a support ticket).
+- **Simple greetings**: Short greetings such as “hi” or “hello” are handled directly without calling any tools, which avoids unnecessary processing and makes the agent feel responsive.
+
+## Assumptions
+
+When implementing the system, a few product and data assumptions were made:
+
+- **Existing documentation**: The SaaS product already has documentation available for common workflows such as password resets, billing changes, and API usage.
+- **Keyword-based priority**: Ticket priority can be reasonably inferred from keywords like “urgent”; these map to higher-priority tickets in the mock implementation.
+- **Basic user profile**: User accounts include basic information such as plan type and role (for example, Free vs Enterprise, admin vs member), which the agent can use to influence support decisions and ticket wording.
 
 ## Run
 
