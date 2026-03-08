@@ -15,7 +15,7 @@ User input (+ optional previous turn)
       ↓
 runSupportAgent(message, context)
       ↓
-runTools() [rule-based] → tools (searchDocs, createTicket, getUserContext)
+runTools() [rule-based] → tools (searchDocs, getUserContext, createTicket)
                                       ↓
                       Tool results + user + context → Groq LLM → Formatted reply
 ```
@@ -66,6 +66,7 @@ To reset your password, please follow these steps:
 If you're unable to reset your password using the above steps, you can also contact support with your registered email for account recovery.
 
 Query: Can you help me create a ticket for this?
+---
 I've created a support ticket (TKT-1720000001234). I'll track this password reset problem for you
 and follow up if anything goes wrong with the reset link.
 ```
@@ -96,11 +97,3 @@ Please follow these steps to create the support ticket:
 
 Once you have this information, please reply to this message with the details, and I'll be happy to assist you further.
 ```
-
-## Video Outline (6–10 min)
-
-1. **Intro** – What the agent does (support for SaaS, 3 tools, mocked).
-2. **Architecture** – Rule-based intent → tools → LLM formatting. Why not LLM tool-calling (Groq issue).
-3. **Trade-offs** – Rules vs LLM tools, Groq free tier, mock data.
-4. **Live demo** – Run CLI and UI, show password reset, ticket creation.
-5. **Improvements** – OpenAI/Gemini for tools, ticket persistence, richer intents.
