@@ -7,7 +7,7 @@ const prioritySchema = z.enum(["low", "medium", "high"]);
 // Mock: creates a support ticket and returns a ticket ID.
 export type Priority = "low" | "medium" | "high";
 
-/** Plain function for rule-based agent. */
+//Plain function for rule-based agent.
 export async function createTicketFn(title: string, priority: Priority): Promise<string> {
   const ticketId = generateTicketId();
   return `Ticket created. ID: ${ticketId}, Title: ${title}, Priority: ${priority}`;

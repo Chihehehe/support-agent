@@ -4,7 +4,7 @@ import { mockUsers } from "../mocks/mockData.js";
 
 /**
  * Mock: returns user plan, role, and recent activity.
- * Use when you need to tailor urgency/priority (e.g. before creating a ticket) or to personalize the response.
+ * Use when weneed to tailor priority (e.g. before creating a ticket).
  */
 /** Plain function for rule-based agent. */
 export async function getUserContextFn(userId: string): Promise<string> {

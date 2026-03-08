@@ -29,8 +29,6 @@ async function runTools(userMessage: string, context: ConversationContext): Prom
     lower.includes("password") ||
     lower.includes("reset") ||
     lower.includes("billing") ||
-    lower.includes("api") ||
-    lower.includes("subscription") ||
     lower.includes("crash") 
   ) {
     const query = lower.includes("password") ? "password reset" : lower.includes("billing") ? "billing" : lower.includes("api") ? "api rate limits" : resolved.slice(0, 80);

@@ -1,12 +1,9 @@
 import { tool } from "langchain";
 import { mockDocs } from "../mocks/mockData.js";
 
-/**
- * Mock: returns relevant documentation based on the query.
- * Use when the user asks product/how-to questions that might be answered by docs.
- */
+//Mock: returns relevant documentation based on the query.
 
-/** Plain function for rule-based agent (avoids Groq tool_use_failed). */
+// Plain function for rule-based agent (avoids Groq tool_use_failed)
 export async function searchDocsQuery(query: string): Promise<string> {
   const q = query.toLowerCase();
   const relevant = mockDocs.filter(
