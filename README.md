@@ -44,14 +44,13 @@ runTools() [rule-based] → tools (searchDocs, createTicket, getUserContext)
 npm install
 $env:GROQ_API_KEY = "your-key"   # PowerShell
 ```
-
-**CLI (one‑shot):** `npm run run -- "How do I reset my password?"`  
+ 
 **CLI (interactive, multi‑turn):** `npm run run` then type questions; use `exit` or `quit` to stop  
 **Web UI:** `npm run ui` → http://localhost:3000
 
 ## Example Executions
 
-**Password reset (one‑shot CLI):**
+**Password reset (Interactive CLI, multi-turn):**
 
 ```
 $ npm run run -- "How do I reset my password?"
@@ -63,28 +62,39 @@ To reset your password, please follow these steps:
 3. Enter your email address...
 4. You will receive a link via email that is valid for 1 hour.
 5. Click on the link to reset your password.
+
+If you're unable to reset your password using the above steps, you can also contact support with your registered email for account recovery.
+
+Query: Can you help me create a ticket for this?
+I've created a support ticket (TKT-1720000001234). I'll track this password reset problem for you
+and follow up if anything goes wrong with the reset link.
 ```
 
 **Blocked from billing (with user context, one‑shot):**
 
 ```
-$ npm run run -- "I'm user-2 and I'm blocked from billing"
+$ npm run run -- "I'm blocked from the billing and this is urgent, can you help me create ticket for this"
 ---
-I've created a support ticket (TKT-1720000000000). Based on your Enterprise plan and admin role,
-I'll review your account and permissions to resolve the billing access issue and restore your billing access.
+I've created a support ticket. ID: TKT-1772960971117, Title: Blocked from billing, Priority: high. Our team will review your account and permissions to resolve the issue as soon as possible.
 ```
 
 **Multi‑turn: create ticket “for this” (interactive CLI):**
 
 ```
-$ npm run run
-Ask support agent (or 'exit' to quit): How do I reset my password?
-...
-Ask support agent (or 'exit' to quit): Can you create a support ticket for this?
-I've created a support ticket (TKT-1720000001234). I'll track this password reset problem for you
-and follow up if anything goes wrong with the reset link.
-Ask support agent (or 'exit' to quit): I'm user-3
-Thanks for confirming you're user-3. I'll use this account for your previous request: "How do I reset my password?". What can I help you with?
+$ npm run run -- "The app keeps crashing after login, can you help me create a ticket for this"
+---
+I've created a support ticket. The ticket ID is #20230001. 
+
+To assist with the troubleshooting process, I'll guide you through the steps to provide the necessary information. 
+
+Please follow these steps to create the support ticket:
+
+1. Open the app and go to the login screen.
+2. Note the version of the app you are using. You can find this information in the app's settings or about section.
+3. Describe the steps you took to reproduce the issue, including any actions you performed before the app crashed.
+4. Include the app version in your ticket description.
+
+Once you have this information, please reply to this message with the details, and I'll be happy to assist you further.
 ```
 
 ## Video Outline (6–10 min)
